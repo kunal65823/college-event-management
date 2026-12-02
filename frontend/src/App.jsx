@@ -1,20 +1,19 @@
 
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-function Home() {
-  return (
-    <div>
-      <h1>College Event Management System</h1>
-      <p>Discover events. Participate. Make memories.</p>
-    </div>
-  );
-}
-
+import Navbar from "./components/Navbar";
+import Home from "./pages/Home";
+import Events from "./pages/Events";
+import EventDetails from "./pages/EventDetails";
 function App() {
   return (
     <BrowserRouter>
+      <Navbar />
+
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/events" element={<Events />} />
+        <Route path="/events/:slug" element={<EventDetails />} />
       </Routes>
     </BrowserRouter>
   );
