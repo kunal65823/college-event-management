@@ -4,7 +4,7 @@ require("dotenv").config();
 const app = express();
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/authroutes");
-
+const registrationRoutes = require("./routes/registrationRoutes");
 
 app.use(cors());
 app.use(express.json());
@@ -15,6 +15,7 @@ app.get("/",(req,res)=>{
 
 app.use("/api/events", require("./routes/eventsroutes"));  
 app.use("/api/auth", authRoutes); 
+app.use("/api/registrations", registrationRoutes);
 
 const PORT = process.env.PORT || 5000;
 
